@@ -1,0 +1,14 @@
+/* Meer: Stufe 1 (Farbset). Setzt nur Variablen aus dem Design-Vertrag. */
+:root {
+  --wk-karte-text: 6, 28, 46;
+  --wk-karte: linear-gradient(158deg, #c4f7ef 0%, #82e3e2 50%, #52bdf0 100%);
+  --wk-zeiger: #7fe6ee;
+  --wk-akzent-1: 30, 120, 245;
+  --wk-akzent-2: 20, 210, 214;
+  --wk-akzent-3: 84, 96, 244;
+  --wk-akzent-4: 16, 150, 190;
+  --wk-grund: linear-gradient(165deg, #061c52 0%, #0c3f8a 34%, #0a5c7c 68%, #062644 100%);
+  --wk-berg-1: rgba(2, 10, 34, .36);
+  --wk-berg-2: rgba(2, 10, 34, .50);
+  --wk-schleier: 3, 9, 30;
+}

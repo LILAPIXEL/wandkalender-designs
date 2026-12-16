@@ -1,0 +1,16 @@
+/* Vorlage. Stufe 1: nur Variablen. Alles Erlaubte steht in vertrag.json. */
+:root {
+  --wk-grund: linear-gradient(165deg, #2b1055 0%, #7597de 100%);
+  --wk-karte: linear-gradient(158deg, #ffe29f 0%, #ffa99f 100%);
+  --wk-karte-text: 40, 20, 50;
+  --wk-radius-karte: 2.4rem;
+}
+
+/* Stufe 2: Regeln auf Haken. Nur Haken aus vertrag.json (alle beginnen mit wk-). */
+.wk-termin {
+  border-radius: 1rem;
+}
+.wk-termin:hover {
+  transform: translateY(-2px);
+  transition: transform .2s ease;
+}

@@ -1,0 +1,10 @@
+{
+  "id": "meer",
+  "name": "Meer",
+  "autor": "LILAPIXEL",
+  "lizenz": "MIT",
+  "designApi": 1,
+  "ausrichtung": ["quer", "hochkant"],
+  "modi": ["dunkel"],
+  "beschreibung": "Kühles Blau und Türkis. Das Referenzdesign: nur Farben, keine Layout-Regeln."
+}

@@ -1,0 +1,57 @@
+{
+  "designApi": 1,
+  "hinweis": "Der Design-Vertrag. Nur was hier steht, darf ein Design ansprechen. Namen werden innerhalb einer Hauptversion nie umbenannt.",
+  "variablen": {
+    "--wk-grund": "farbe-oder-verlauf",
+    "--wk-karte": "farbe-oder-verlauf",
+    "--wk-karte-text": "rgb-tripel",
+    "--wk-zeiger": "farbe",
+    "--wk-akzent-1": "rgb-tripel",
+    "--wk-akzent-2": "rgb-tripel",
+    "--wk-akzent-3": "rgb-tripel",
+    "--wk-akzent-4": "rgb-tripel",
+    "--wk-berg-1": "farbe",
+    "--wk-berg-2": "farbe",
+    "--wk-schleier": "rgb-tripel",
+    "--wk-text": "farbe",
+    "--wk-text-2": "farbe",
+    "--wk-flaeche": "farbe-oder-verlauf",
+    "--wk-linie": "farbe",
+    "--wk-jetzt": "farbe",
+    "--wk-kuehl": "farbe",
+    "--wk-alarm": "farbe",
+    "--wk-radius-kachel": "laenge",
+    "--wk-radius-karte": "laenge",
+    "--wk-schrift": "schrift",
+    "--wk-schrift-zahlen": "schrift",
+    "--wk-eq-farbe": "farbe-oder-verlauf",
+    "--wk-eq-radius": "laenge",
+    "--wk-fx-fallblatt": ["aus", "an"],
+    "--wk-fx-eq-form": ["balken", "punkte", "linie"]
+  },
+  "haken": [
+    "wk-kopf", "wk-seitenwahl", "wk-seitenwahl-knopf",
+    "wk-heute", "wk-heute-uhr", "wk-heute-datum",
+    "wk-tage", "wk-tag", "wk-tag-kopf",
+    "wk-termin", "wk-termin-zeit", "wk-termin-titel", "wk-termin-ort", "wk-termin-ganztags",
+    "wk-woche", "wk-woche-zelle",
+    "wk-wetter", "wk-wetter-kurve", "wk-wetter-vorhersage",
+    "wk-musik", "wk-musik-cover", "wk-musik-titel", "wk-musik-interpret",
+    "wk-eq", "wk-eq-balken",
+    "wk-geraete", "wk-geraet", "wk-geraet-an",
+    "wk-berge", "wk-aurora"
+  ],
+  "attribute": {
+    "data-ausrichtung": ["quer", "hochkant"],
+    "data-modus": ["hell", "dunkel"],
+    "data-seite": ["kalender", "woche", "wetter", "musik", "spass", "geraete"],
+    "data-wk-zustand": ["an", "aus", "spielt", "pausiert", "alarm", "heute", "vorbei", "jetzt"]
+  },
+  "geschuetzt": ["Anmeldung", "Geräte-Code", "Zentrale", "Einstellungen", "Design-Auswahl", "Zurück-zum-Standard"],
+  "grenzen": {
+    "cssBytes": 204800, "dateiBytes": 524288, "gesamtBytes": 2097152,
+    "regeln": 3000, "selektorLaenge": 300, "tiefe": 2, "zIndexMax": 5,
+    "unschaerfePx": 30, "minAnimationSekunden": 0.15
+  },
+  "lizenzen": ["MIT", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OFL-1.1", "Apache-2.0"]
+}

@@ -1,0 +1,49 @@
+# Prüft Beiträge und übernimmt sie automatisch, wenn sie nur einen Designordner berühren.
+#
+# Sicherheit: pull_request_target nimmt den Ablauf und den Prüfer immer aus dem Hauptzweig
+# (ein Beitrag kann beides nicht ändern). Der Inhalt des Beitrags wird nur als Daten in
+# einen Ordner ausgecheckt und gelesen, nie ausgeführt. Keine Secrets, nur lesen und
+# den eigenen PR übernehmen.
+name: pruefen
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prüfer aus dem Hauptzweig
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Beitrag nur als Daten
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: beitrag
+          persist-credentials: false
+      - name: Angriffs-Testsatz (Prüfer selbst in Ordnung?)
+        run: node pruefer/angriffe.mjs
+      - name: Designs prüfen
+        run: node pruefer/pruefen.mjs beitrag/designs
+      - name: Nur ein Designordner berührt?
+        id: ordner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" --jq '.[].filename' > geaendert.txt
+          if grep -qvE '^designs/[a-z0-9][a-z0-9-]{2,31}/' geaendert.txt || [ "$(sed -E 's#^designs/([^/]+)/.*#\1#' geaendert.txt | sort -u | wc -l)" != "1" ]; then
+            echo "auto=nein" >> "$GITHUB_OUTPUT"
+          else
+            echo "auto=ja" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Automatisch übernehmen
+        if: steps.ordner.outputs.auto == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --squash --auto

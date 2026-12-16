@@ -1,0 +1,10 @@
+{
+  "id": "vorlage",
+  "name": "Vorlage",
+  "autor": "Dein Name",
+  "lizenz": "MIT",
+  "designApi": 1,
+  "ausrichtung": ["quer"],
+  "modi": ["dunkel"],
+  "beschreibung": "Kopiere diesen Ordner, benenne ihn um und passe design.json und design.css an."
+}
