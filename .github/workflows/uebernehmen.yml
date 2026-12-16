@@ -1,0 +1,25 @@
+# Übernimmt sichere Beiträge automatisch. Läuft aus dem Hauptzweig (Zeitplan), nie aus einem Beitrag.
+# Der Prüfer und diese Datei kommen aus main und lassen sich nur per geschütztem PR ändern.
+# Beiträge werden nur als Daten gelesen (git archive), nie ausgeführt.
+name: uebernehmen
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: uebernehmen
+  cancel-in-progress: false
+jobs:
+  uebernehmen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prüfer selbst in Ordnung?
+        run: node pruefer/angriffe.mjs
+      - name: Offene Beiträge prüfen und übernehmen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node pruefer/uebernehmen.mjs
