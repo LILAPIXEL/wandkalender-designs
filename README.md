@@ -35,3 +35,6 @@ Code und CSS in diesem Repo: MIT. Jedes Design nennt seine Lizenz in `design.jso
 3. **Auslieferung nur über uns:** Tablets laden nie aus diesem Repo. Eine Action prüft noch einmal und veröffentlicht nur Bestandenes. Ein Design lässt sich sofort für alle sperren.
 
 Etwas gefunden, das durchrutscht? Bitte melde es über [Sicherheitsmeldung](../../security/advisories/new). Gute Funde landen im Testsatz, mit Namensnennung.
+
+---
+Vorschau-App und Sperrliste folgen. Der Stand der Planung steht im Projekt Wandkalender.
