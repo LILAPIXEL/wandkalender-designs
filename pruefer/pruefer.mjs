@@ -41,15 +41,15 @@ const EIGENSCHAFTEN = new Set([
 // Bereiche und Bedienelemente der App: Größe, Lage und Sichtbarkeit bestimmt die App, damit sich nichts überlagern
 // und nichts Bedienbares verdecken lässt. Ein Design legt nur das Raster (.wk-inhalt) und den Stil fest.
 const BEREICHE = new Set(["wk-inhalt", "wk-kalender", "wk-wetter", "wk-musik", "wk-geraete", "wk-leiste", "wk-kopf",
-  "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf"]);
-const STEUERUNG = new Set(["wk-leiste", "wk-kopf", "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf"]);
+  "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf", "wk-uhr-modul", "wk-player", "wk-player-cover", "wk-player-taste", "wk-player-play"]);
+const STEUERUNG = new Set(["wk-leiste", "wk-kopf", "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf", "wk-player-taste", "wk-player-play"]);
 const BEREICH_VERBOTEN = new Set(["position", "top", "right", "bottom", "left", "transform", "transform-origin", "translate",
   "scale", "rotate", "z-index", "width", "height", "min-width", "min-height", "max-width", "max-height", "margin", "margin-top",
   "margin-right", "margin-bottom", "margin-left", "grid-area", "grid-column", "grid-row", "order", "perspective", "perspective-origin",
   "align-self", "justify-self", "place-self", "flex", "flex-grow", "flex-shrink", "flex-basis", "aspect-ratio", "overflow", "overflow-x", "overflow-y"]);
 const STEUERUNG_VERBOTEN = new Set(["display", "visibility", "opacity", "font-size", "clip-path", "filter", "backdrop-filter", "mix-blend-mode"]);
 const RASTER_NUR_INHALT = new Set(["grid-template-columns", "grid-template-rows", "grid-template-areas", "gap", "row-gap", "column-gap", "align-items", "justify-items", "justify-content", "align-content", "grid-auto-flow", "grid-auto-rows", "grid-auto-columns", "place-items", "place-content", "display"]);
-const RASTER_BEREICHE = new Set(["kalender", "wetter"]);
+const RASTER_BEREICHE = new Set(["kalender", "wetter", "musik", "uhr"]);
 const ANZEIGE = new Set(["block", "inline", "inline-block", "flex", "inline-flex", "grid", "none"]);
 const POSITION = new Set(["relative", "absolute", "static"]);
 const KEYFRAME_EIGENSCHAFTEN = new Set(["transform", "opacity", "color", "background-color"]);
@@ -451,7 +451,7 @@ function wertSicher(prop, wert, ctx) {
     const s = a !== undefined ? a : b;
     if (prop === "content") { if (!INHALT_ZEICHEN.test(s)) fehler(`Text "${s.slice(0, 12)}": höchstens 8 Zeichen aus Buchstaben, Ziffern und wenigen Symbolen`); }
     else if (prop === "font-family") { if (!/^[A-Za-z0-9 \-]{1,40}$/.test(s)) fehler("Schriftname ungültig"); }
-    else if (prop === "grid-template-areas") { if (!/^[a-z. ]{1,40}$/.test(s) || s.split(/\s+/).some((n) => n !== "." && !RASTER_BEREICHE.has(n))) fehler("grid-template-areas: nur die Bereiche " + [...RASTER_BEREICHE].join(", ") + " und \".\""); }
+    else if (prop === "grid-template-areas") { if (!/^[a-z. ]{1,60}$/.test(s) || s.split(/\s+/).some((n) => n !== "." && !RASTER_BEREICHE.has(n))) fehler("grid-template-areas: nur die Bereiche " + [...RASTER_BEREICHE].join(", ") + " und \".\""); }
     else fehler("Zeichenketten hier nicht erlaubt");
     return '""';
   });

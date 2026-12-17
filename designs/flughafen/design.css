@@ -147,6 +147,43 @@
 :root[data-wk-opt-uhr="zeiger"] .wk-heute-uhr { display: block; }
 :root[data-wk-opt-uhr="zeiger"] .wk-heute-zeit { font-size: 1.6rem; }
 
+/* ---------- Bewegung: Lichtlauf über der Uhr, blinkendes BOARDING, Radar im Wetter ---------- */
+.wk-heute-zeit { position: relative; overflow: hidden; }
+.wk-heute-zeit::after, .wk-uhr-zeit::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 120, .35), transparent);
+  animation: wk-licht 6s ease-in-out infinite;
+}
+:root[data-wk-opt-effekt="aus"] .wk-heute-zeit::after, :root[data-wk-opt-effekt="aus"] .wk-uhr-zeit::after { animation: none; display: none; }
+@keyframes wk-licht { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(520%); } }
+.wk-termin[data-wk-zustand="jetzt"]::after { animation: wk-blink 2.4s ease-in-out infinite; }
+:root[data-wk-opt-effekt="aus"] .wk-termin[data-wk-zustand="jetzt"]::after { animation: none; }
+@keyframes wk-blink { 0%, 70% { opacity: 1; } 85% { opacity: .25; } 100% { opacity: 1; } }
+:root[data-wk-opt-effekt="an"] .wk-tag.wk-tag { animation: wk-reihe .6s ease-out both; }
+.wk-tag:nth-child(2) { animation-delay: .12s; }
+.wk-tag:nth-child(3) { animation-delay: .24s; }
+@keyframes wk-reihe { 0% { transform: perspective(600px) rotateX(-40deg); opacity: 0; } 100% { transform: perspective(600px) rotateX(0deg); opacity: 1; } }
+.wk-wetter::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 140%; height: 140%; margin: -70% 0 0 -70%;
+  background: conic-gradient(from 0deg, rgba(255, 196, 0, 0) 0deg, rgba(255, 196, 0, .16) 40deg, rgba(255, 196, 0, 0) 41deg);
+  animation: wk-radar 9s linear infinite;
+}
+:root[data-wk-opt-effekt="aus"] .wk-wetter::after { animation: none; display: none; }
+@keyframes wk-radar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ---------- Uhr-Modul (Raster-Bereich "uhr") und Mini-Player ---------- */
+.wk-uhr-modul { text-align: center; background: #101015; border: 2px solid rgba(255, 196, 0, .5); border-radius: 4px; }
+.wk-uhr-zeit {
+  position: relative; overflow: hidden; display: inline-block; padding: .05em .25em; font-weight: 700; letter-spacing: .1em; color: #ffc400;
+  background: linear-gradient(#1d1b10 0 49%, #000 49% 51%, #272411 51%); border: 1px solid rgba(255, 196, 0, .55); border-radius: 4px;
+}
+.wk-uhr-tag { margin-top: .6rem; color: #f1efe6; letter-spacing: .2em; text-transform: uppercase; }
+.wk-uhr-datum { color: #a8892a; letter-spacing: .12em; text-transform: uppercase; }
+.wk-player { background: #101015; border: 1px solid rgba(255, 196, 0, .5); border-radius: 4px; font-family: ui-monospace, monospace; text-transform: uppercase; }
+.wk-player-cover { border-radius: 0; }
+.wk-player-titel { color: #f1efe6; font-weight: 700; }
+.wk-player-taste { color: #ffc400; }
+
 /* ---------- Wetter ---------- */
 .wk-wetter { border-width: 2px; }
 :root[data-wk-opt-layout="wetter"] .wk-wetter { text-align: center; }
@@ -173,3 +210,13 @@
 
 /* Kompakt: Wetter oben als flache Leiste, Kalender darunter */
 :root[data-wk-opt-layout="kompakt"] .wk-inhalt { grid-template-columns: minmax(0, 1fr); grid-template-rows: 10rem minmax(0, 1fr); grid-template-areas: "wetter" "kalender"; }
+
+/* Musik vorn: Kalender links, rechts oben die Uhr, Musik und Wetter nebeneinander darunter */
+:root[data-wk-opt-layout="musik"] .wk-inhalt { grid-template-columns: minmax(0, 1fr) 17rem 17rem; grid-template-rows: minmax(0, .55fr) minmax(0, 1fr); grid-template-areas: "kalender uhr uhr" "kalender musik wetter"; }
+:root[data-wk-opt-layout="musik"] .wk-uhr-zeit { font-size: 4.6rem; }
+
+/* Tower: große Uhr als Hauptsache, Kalender und Wetter darunter, Musik daneben */
+:root[data-wk-opt-layout="tower"] .wk-inhalt { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: minmax(0, .55fr) minmax(0, 1.45fr); grid-template-areas: "uhr musik" "kalender wetter"; }
+:root[data-wk-opt-layout="tower"] .wk-uhr-zeit { font-size: 5.4rem; }
+:root:not([data-wk-opt-layout="tower"]):not([data-wk-opt-layout="musik"]) .wk-uhr-zeit { font-size: 4rem; }
+.wk-termin-marke.wk-termin-marke.wk-termin-marke.wk-termin-marke { background: #ffc400; color: #08080b; border-radius: 2px; }
