@@ -1,10 +1,17 @@
-# Übernimmt sichere Beiträge automatisch. Läuft aus dem Hauptzweig (Zeitplan), nie aus einem Beitrag.
+# Übernimmt sichere Beiträge automatisch. Läuft aus dem Hauptzweig, nie aus einem Beitrag.
+#
+# Auslöser: sobald die Prüfung (pruefen.yml) eines Pull Requests durchgelaufen ist, also nur,
+# wenn es etwas zu tun gibt. Dazu einmal täglich als Auffangnetz (zum Beispiel für einen
+# Beitrag, der auf Freigabe der ersten Ausführung gewartet hat) und von Hand.
 # Der Prüfer und diese Datei kommen aus main und lassen sich nur per geschütztem PR ändern.
 # Beiträge werden nur als Daten gelesen (git archive), nie ausgeführt.
 name: uebernehmen
 on:
+  workflow_run:
+    workflows: [pruefen]
+    types: [completed]
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   uebernehmen:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

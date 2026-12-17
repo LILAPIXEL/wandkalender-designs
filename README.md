@@ -10,7 +10,7 @@ Gestalte deinen eigenen Wandkalender. Ein Design ist ein kleiner Ordner mit CSS,
 2. Passe `design.json` (Name, Autor, Lizenz) und `design.css` an.
 3. Prüfe lokal, ohne etwas zu installieren: `node pruefer/pruefen.mjs designs`. Der Prüfer sagt dir genau, was nicht geht und warum.
 4. Probiere es in der Vorschau-App aus: Ordner hineinziehen, fertig (kommt mit der Vorschau-App, siehe unten).
-5. Öffne einen Pull Request. Ist die Prüfung grün und berührt der PR nur deinen Ordner, wird er automatisch übernommen (läuft alle 10 Minuten).
+5. Öffne einen Pull Request. Ist die Prüfung grün und berührt der PR nur deinen Ordner, wird er automatisch übernommen (sobald die Prüfung durch ist).
 
 ## Zwei Stufen
 
