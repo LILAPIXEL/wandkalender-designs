@@ -69,11 +69,13 @@
   font-weight: 700;
 }
 .wk-tag-nummer {
-  background: linear-gradient(#1d1b10 0 49%, #000 49% 51%, #272411 51%);
+  background: linear-gradient(#26241a 0 49.5%, #000 49.5% 50.5%, #2f2c1d 50.5%);
   border: 1px solid rgba(255, 196, 0, .55);
-  border-radius: 3px;
-  padding: 0 .3em;
+  border-radius: 4px;
+  padding: 0 .18em;
+  font-size: 3rem;
   color: #ffc400;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 0 #000;
 }
 
 /* ---------- Termine als Anzeigezeilen ---------- */
@@ -98,7 +100,8 @@
   letter-spacing: .14em;
 }
 .wk-termin-titel { color: #f1efe6; font-weight: 700; letter-spacing: .03em; }
-.wk-tag-kopf, .wk-heute-datum { letter-spacing: 0; }
+.wk-tag-kopf, .wk-heute-datum { letter-spacing: -.07em; }
+.wk-tag-monat.wk-tag-monat.wk-tag-monat.wk-tag-monat { color: #6b5300; letter-spacing: .04em; font-size: 1rem; }
 .wk-termin-ort { color: #a8892a; }
 .wk-termin.wk-termin.wk-termin-ganztags .wk-termin-zeit.wk-termin-zeit { background: #ffc400; color: #08080b; }
 
@@ -146,10 +149,42 @@
 .wk-heute-uhr { display: none; }
 :root[data-wk-opt-uhr="zeiger"] .wk-heute-uhr { display: block; }
 :root[data-wk-opt-uhr="zeiger"] .wk-heute-zeit { font-size: 1.6rem; }
+:root[data-wk-opt-uhr="zeiger"] .wk-heute-uhr.wk-heute-uhr { width: 6.5rem; height: 6.5rem; margin-right: .8rem; }
+:root[data-wk-opt-uhr="zeiger"] .wk-heute-datum { font-size: .8rem; }
+:root[data-wk-opt-uhr="zeiger"] .wk-heute-datum .wk-tag-nummer { font-size: 2.2rem; }
+
+/* ---------- Bewegung: Lichtlauf über der Uhr, blinkendes BOARDING, Tage klappen herein ---------- */
+.wk-heute-zeit { position: relative; overflow: hidden; }
+.wk-heute-zeit::after, .wk-uhr-zeit::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 120, .35), transparent);
+  animation: wk-licht 6s ease-in-out infinite;
+}
+:root[data-wk-opt-effekt="aus"] .wk-heute-zeit::after, :root[data-wk-opt-effekt="aus"] .wk-uhr-zeit::after { animation: none; display: none; }
+@keyframes wk-licht { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(520%); } }
+.wk-termin[data-wk-zustand="jetzt"]::after { animation: wk-blink 2.4s ease-in-out infinite; }
+:root[data-wk-opt-effekt="aus"] .wk-termin[data-wk-zustand="jetzt"]::after { animation: none; }
+@keyframes wk-blink { 0%, 70% { opacity: 1; } 85% { opacity: .25; } 100% { opacity: 1; } }
+:root[data-wk-opt-effekt="an"] .wk-tag.wk-tag { animation: wk-reihe .6s ease-out both; }
+.wk-tag:nth-child(2) { animation-delay: .12s; }
+.wk-tag:nth-child(3) { animation-delay: .24s; }
+@keyframes wk-reihe { 0% { transform: perspective(600px) rotateX(-40deg); opacity: 0; } 100% { transform: perspective(600px) rotateX(0deg); opacity: 1; } }
+/* ---------- Uhr-Modul (Raster-Bereich "uhr") und Mini-Player ---------- */
+.wk-uhr-modul { text-align: center; background: #101015; border: 2px solid rgba(255, 196, 0, .5); border-radius: 4px; }
+.wk-uhr-zeit {
+  position: relative; overflow: hidden; display: inline-block; padding: .05em .25em; font-weight: 700; letter-spacing: .1em; color: #ffc400;
+  background: linear-gradient(#1d1b10 0 49%, #000 49% 51%, #272411 51%); border: 1px solid rgba(255, 196, 0, .55); border-radius: 4px;
+}
+.wk-uhr-tag { margin-top: .6rem; color: #f1efe6; letter-spacing: .2em; text-transform: uppercase; }
+.wk-uhr-datum { color: #a8892a; letter-spacing: .12em; text-transform: uppercase; }
+.wk-player { background: #101015; border: 1px solid rgba(255, 196, 0, .5); border-radius: 4px; font-family: ui-monospace, monospace; }
+.wk-player-cover { border-radius: 0; opacity: .9; }
+.wk-player-titel { color: #f1efe6; font-weight: 700; }
+.wk-player-taste { color: #ffc400; }
+.wk-player-play { background: #ffc400; color: #08080b; border-radius: 4px; }
 
 /* ---------- Wetter ---------- */
 .wk-wetter { border-width: 2px; }
-:root[data-wk-opt-layout="wetter"] .wk-wetter { text-align: center; }
 
 /* ---------- Musik und Geräte ---------- */
 .wk-musik.wk-musik, .wk-geraete.wk-geraete { background: #101015; border: 1px solid rgba(255, 196, 0, .35); border-radius: 4px; }
@@ -163,13 +198,35 @@
 /* ---------- Knopfleiste: Lage bestimmt die App (oben rechts); hier nur der Stil ---------- */
 .wk-knopf { border-radius: 3px; }
 
-/* ---------- Anordnung: nur das Raster; Platz und Lage der Bereiche bestimmt die App ---------- */
-/* Tafel (Standard): Kalender links, Wetter als Tafel rechts */
-.wk-inhalt { grid-template-columns: minmax(0, 1fr) 21rem; grid-template-areas: "kalender wetter"; }
+/* Statusmarken "läuft jetzt" und "in x Minuten" */
+.wk-termin-marke.wk-termin-marke.wk-termin-marke.wk-termin-marke { background: #ffc400; color: #08080b; border-radius: 2px; }
 
-/* Wetter groß: das Wetter wird zur runden Hauptanzeige links, der Kalender rechts */
-:root[data-wk-opt-layout="wetter"] { --wk-wetter-form: rund; --wk-wetter-innen: 5.2rem; }
-:root[data-wk-opt-layout="wetter"] .wk-inhalt { grid-template-columns: 34rem minmax(0, 1fr); grid-template-areas: "wetter kalender"; }
+/* Klappe: in Abständen fällt die obere Hälfte der Zahlenkacheln herunter wie bei einer Fallblatt-Tafel */
+.wk-tag-nummer { position: relative; }
+.wk-tag-nummer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 49.5%;
+  background: linear-gradient(#3a3722, #2a2719); border-radius: 4px 4px 0 0;
+  transform-origin: 50% 100%; opacity: 0;
+  animation: wk-klappe 8s ease-in infinite;
+}
+.wk-tag:nth-child(2) .wk-tag-nummer::before { animation-delay: 2.5s; }
+:root[data-wk-opt-effekt="aus"] .wk-tag-nummer::before { animation: none; display: none; }
+@keyframes wk-klappe {
+  0%, 92% { opacity: 0; transform: perspective(240px) rotateX(0deg); }
+  92.5% { opacity: 1; transform: perspective(240px) rotateX(0deg); }
+  99% { opacity: 1; transform: perspective(240px) rotateX(-88deg); }
+  100% { opacity: 0; transform: perspective(240px) rotateX(-90deg); }
+}
 
-/* Kompakt: Wetter oben als flache Leiste, Kalender darunter */
-:root[data-wk-opt-layout="kompakt"] .wk-inhalt { grid-template-columns: minmax(0, 1fr); grid-template-rows: 10rem minmax(0, 1fr); grid-template-areas: "wetter" "kalender"; }
+.wk-tag-zahl { background: #ffc400; color: #08080b; border-radius: 3px; }
+
+/* ---------- Anordnung: nur das Raster; Platz und Lage der Bereiche bestimmt die App. Der Player ist ein schmales Band unten (nur sichtbar, solange etwas spielt). ---------- */
+:root { --wk-player-form: banner; }
+/* Tafel (Standard): Kalender links, Wetter rechts, Musik als Band darunter */
+.wk-inhalt { grid-template-columns: minmax(0, 1fr) 21rem; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "kalender wetter" "musik musik"; gap: .8rem; }
+
+:root .wk-uhr-zeit { font-size: 4rem; }
+
+/* Heute-Kasten: etwas kleinere Kachel, damit der Wochentag Luft hat */
+.wk-heute-datum .wk-tag-nummer { font-size: 2.6rem; }
+.wk-heute-datum.wk-heute-datum.wk-heute-datum { padding-right: 22px; }

@@ -4,27 +4,27 @@
   "autor": "LILAPIXEL",
   "lizenz": "MIT",
   "designApi": 1,
-  "ausrichtung": ["quer"],
-  "modi": ["dunkel"],
+  "ausrichtung": [
+    "quer"
+  ],
+  "modi": [
+    "dunkel"
+  ],
   "beschreibung": "Abflugtafel in Amber auf Schwarz: Klappzahlen, Statusmarken und ein Wetter-Radar, das auf Wunsch zur Hauptsache wird.",
   "optionen": [
-    {
-      "id": "layout",
-      "name": "Anordnung",
-      "standard": "tafel",
-      "werte": [
-        { "id": "tafel", "name": "Tafel" },
-        { "id": "wetter", "name": "Wetter groß" },
-        { "id": "kompakt", "name": "Kompakt" }
-      ]
-    },
     {
       "id": "uhr",
       "name": "Uhr",
       "standard": "klapp",
       "werte": [
-        { "id": "klapp", "name": "Klappzahlen" },
-        { "id": "zeiger", "name": "Zeiger" }
+        {
+          "id": "klapp",
+          "name": "Klappzahlen"
+        },
+        {
+          "id": "zeiger",
+          "name": "Zeiger"
+        }
       ]
     },
     {
@@ -32,8 +32,14 @@
       "name": "Umklappen",
       "standard": "an",
       "werte": [
-        { "id": "an", "name": "An" },
-        { "id": "aus", "name": "Aus" }
+        {
+          "id": "an",
+          "name": "An"
+        },
+        {
+          "id": "aus",
+          "name": "Aus"
+        }
       ]
     }
   ]

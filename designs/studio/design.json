@@ -1,0 +1,69 @@
+{
+  "id": "studio",
+  "name": "Studio",
+  "autor": "LILAPIXEL",
+  "lizenz": "MIT",
+  "designApi": 1,
+  "ausrichtung": [
+    "quer"
+  ],
+  "modi": [
+    "dunkel"
+  ],
+  "beschreibung": "Hi-Fi-Rack in warmem Holzton: Musik und große Uhr vorn, drehende Schallplatte, atmendes Licht. Module lassen sich ein- und ausblenden.",
+  "optionen": [
+    {
+      "id": "layout",
+      "name": "Anordnung",
+      "standard": "buehne",
+      "werte": [
+        {
+          "id": "buehne",
+          "name": "Bühne"
+        },
+        {
+          "id": "weite",
+          "name": "Weite"
+        },
+        {
+          "id": "kino",
+          "name": "Nur Musik und Uhr"
+        }
+      ]
+    },
+    {
+      "id": "farbe",
+      "name": "Farbe",
+      "standard": "kupfer",
+      "werte": [
+        {
+          "id": "kupfer",
+          "name": "Kupfer"
+        },
+        {
+          "id": "mint",
+          "name": "Mint"
+        },
+        {
+          "id": "rose",
+          "name": "Rosé"
+        }
+      ]
+    },
+    {
+      "id": "effekt",
+      "name": "Bewegung",
+      "standard": "an",
+      "werte": [
+        {
+          "id": "an",
+          "name": "An"
+        },
+        {
+          "id": "aus",
+          "name": "Aus"
+        }
+      ]
+    }
+  ]
+}
