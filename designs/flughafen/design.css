@@ -158,8 +158,7 @@
 .wk-geraet { background: #14130a; border: 1px solid rgba(255, 196, 0, .35); border-radius: 3px; color: #a8892a; }
 .wk-geraet[data-wk-zustand="an"] { background: #ffc400; color: #08080b; border-color: #ffc400; }
 
-/* ---------- Knopfleiste: unten in der Mitte ---------- */
-.wk-leiste.wk-leiste { right: auto; left: 50%; top: auto; bottom: 1rem; transform: translateX(-50%); }
+/* ---------- Knopfleiste: bleibt oben rechts (unten liegen die Favoriten), nur eckig und als Klappkacheln ---------- */
 .wk-knopf.wk-knopf { border-radius: 3px; }
 
 /* ---------- Anordnung ---------- */
