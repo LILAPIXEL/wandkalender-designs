@@ -10,7 +10,7 @@ Gestalte deinen eigenen Wandkalender. Ein Design ist ein kleiner Ordner mit CSS,
 2. Passe `design.json` (Name, Autor, Lizenz) und `design.css` an.
 3. Prüfe lokal, ohne etwas zu installieren: `node pruefer/pruefen.mjs designs`. Der Prüfer sagt dir genau, was nicht geht und warum.
 4. Probiere es in der Vorschau-App aus: Ordner hineinziehen, fertig (kommt mit der Vorschau-App, siehe unten).
-5. Öffne einen Pull Request. Ist die Prüfung grün und berührt der PR nur deinen Ordner, wird er automatisch übernommen.
+5. Öffne einen Pull Request. Ist die Prüfung grün und berührt der PR nur deinen Ordner, wird er automatisch übernommen (läuft alle 10 Minuten).
 
 ## Zwei Stufen
 
@@ -35,3 +35,6 @@ Code und CSS in diesem Repo: MIT. Jedes Design nennt seine Lizenz in `design.jso
 3. **Auslieferung nur über uns:** Tablets laden nie aus diesem Repo. Eine Action prüft noch einmal und veröffentlicht nur Bestandenes. Ein Design lässt sich sofort für alle sperren.
 
 Etwas gefunden, das durchrutscht? Bitte melde es über [Sicherheitsmeldung](../../security/advisories/new). Gute Funde landen im Testsatz, mit Namensnennung.
+
+---
+Vorschau-App und Sperrliste folgen. Der Stand der Planung steht im Projekt Wandkalender.
