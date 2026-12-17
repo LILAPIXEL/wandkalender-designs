@@ -65,7 +65,7 @@ export function pruefeManifest(text, vertrag, ordnerName) {
   let m;
   try { m = JSON.parse(text); } catch (e) { return ["design.json ist kein gültiges JSON"]; }
   if (!m || typeof m !== "object" || Array.isArray(m)) return ["design.json muss ein Objekt sein"];
-  const erlaubt = ["id", "name", "autor", "lizenz", "designApi", "ausrichtung", "modi", "beschreibung", "web"];
+  const erlaubt = ["id", "name", "autor", "lizenz", "designApi", "ausrichtung", "modi", "beschreibung", "web", "optionen"];
   for (const k of Object.keys(m)) if (!erlaubt.includes(k)) f.push(`design.json: unbekanntes Feld "${k}"`);
   const text1 = (k, max, pflicht) => {
     const v = m[k];
@@ -84,7 +84,38 @@ export function pruefeManifest(text, vertrag, ordnerName) {
   };
   teilmenge("ausrichtung", ["quer", "hochkant"]);
   teilmenge("modi", ["hell", "dunkel"]);
+  if (m.optionen !== undefined) f.push(...pruefeOptionen(m.optionen));
   return f;
+}
+
+/** Umschalter eines Designs: bis zu 4 Optionen mit 2 bis 5 Werten. Aus ihnen entstehen die Attribute data-wk-opt-<id>. */
+export function pruefeOptionen(o) {
+  const f = [];
+  if (!Array.isArray(o) || o.length < 1 || o.length > 4) return ['design.json: "optionen" ist eine Liste mit 1 bis 4 Einträgen'];
+  const ids = new Set();
+  const text = (v, max) => typeof v === "string" && v.trim() && v.length <= max && !/[<>\u0000-\u001f]/.test(v);
+  for (const x of o) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) { f.push('design.json: jede Option ist ein Objekt'); continue; }
+    for (const k of Object.keys(x)) if (!["id", "name", "werte", "standard"].includes(k)) f.push(`design.json: Option: unbekanntes Feld "${k}"`);
+    if (typeof x.id !== "string" || !/^[a-z]{2,12}$/.test(x.id)) f.push('design.json: Option "id" nur a-z, 2 bis 12 Zeichen');
+    else if (ids.has(x.id)) f.push(`design.json: Option "${x.id}" doppelt`); else ids.add(x.id);
+    if (!text(x.name, 30)) f.push('design.json: Option "name" fehlt oder ist ungültig (höchstens 30 Zeichen)');
+    if (!Array.isArray(x.werte) || x.werte.length < 2 || x.werte.length > 5) { f.push('design.json: Option "werte" sind 2 bis 5 Einträge'); continue; }
+    const wid = new Set();
+    for (const w of x.werte) {
+      if (!w || typeof w !== "object" || typeof w.id !== "string" || !/^[a-z]{1,16}(-[a-z]{1,16})?$/.test(w.id) || !text(w.name, 24) || Object.keys(w).some((k) => k !== "id" && k !== "name")) f.push('design.json: Wert braucht "id" (a-z, ggf. mit Bindestrich) und "name" (höchstens 24 Zeichen)');
+      else if (wid.has(w.id)) f.push(`design.json: Wert "${w.id}" doppelt`); else wid.add(w.id);
+    }
+    if (typeof x.standard !== "string" || !wid.has(x.standard)) f.push('design.json: Option "standard" muss einer der Werte sein');
+  }
+  return f;
+}
+
+/** Attribut-Erlaubnisliste aus einem geprüften Manifest: { "data-wk-opt-layout": ["tafel","wetter"] }. */
+export function optionenAttribute(manifest) {
+  const a = {};
+  if (manifest && Array.isArray(manifest.optionen)) for (const x of manifest.optionen) if (x && typeof x.id === "string" && Array.isArray(x.werte)) a["data-wk-opt-" + x.id] = x.werte.map((w) => w && w.id);
+  return a;
 }
 
 /** Dateiliste mit {name, bytes}. Prüft Namen, Größen und die Kennung der Bytes. */
@@ -165,13 +196,13 @@ function blockEnde(text, offen) {
   return -1;
 }
 
-export function pruefeCss(css, vertrag, assetNamen = []) {
+export function pruefeCss(css, vertrag, assetNamen = [], optionen = {}) {
   const f = [];
   const g = vertrag.grenzen;
   const v = vorbereiten(css, g);
   if (v.fehler) return [v.fehler];
   const haken = new Set(vertrag.haken);
-  const ctx = { f, vertrag, g, haken, regeln: 0, assets: new Set(assetNamen), keyframesDef: new Set(), keyframesNutz: new Set(), schriften: new Set() };
+  const ctx = { f, vertrag, g, haken, attrErlaubt: Object.assign({}, optionen, vertrag.attribute), regeln: 0, assets: new Set(assetNamen), keyframesDef: new Set(), keyframesNutz: new Set(), schriften: new Set() };
   regelListe(v.text, 0, ctx);
   for (const k of ctx.keyframesNutz) if (!ctx.keyframesDef.has(k)) f.push(`Animation "${k}" ist nicht in dieser Datei definiert`);
   return f;
@@ -266,7 +297,7 @@ function pruefeSelektor(s, ctx) {
   if (!s) return { fehler: "leer" };
   if (s.length > ctx.g.selektorLaenge) return { fehler: "zu lang" };
   let i = 0, nurWurzel = true, hatHaken = false, pseudoEl = false, kompOffen = false, gesehen = 0;
-  const attrErlaubt = vertrag.attribute;
+  const attrErlaubt = ctx.attrErlaubt || vertrag.attribute;
   const re = {
     haken: /\.([a-z][a-z0-9-]*)/y,
     wurzel: /:root/y,
@@ -487,6 +518,8 @@ export function pruefeDesign(ordnerName, dateien, vertrag) {
   const man = dec("design.json");
   if (man !== null) f.push(...pruefeManifest(man, vertrag, ordnerName));
   const css = dec("design.css");
-  if (css !== null) f.push(...pruefeCss(css, vertrag, dateien.map((d) => d.name).filter((n) => ASSET_PFAD.test(n))).map((m) => `design.css: ${m}`));
+  let optionen = {};
+  try { const mj = man !== null ? JSON.parse(man) : null; if (mj && mj.optionen !== undefined && pruefeOptionen(mj.optionen).length === 0) optionen = optionenAttribute(mj); } catch (e) { /* Manifest-Fehler stehen schon in der Liste */ }
+  if (css !== null) f.push(...pruefeCss(css, vertrag, dateien.map((d) => d.name).filter((n) => ASSET_PFAD.test(n)), optionen).map((m) => `design.css: ${m}`));
   return f;
 }
