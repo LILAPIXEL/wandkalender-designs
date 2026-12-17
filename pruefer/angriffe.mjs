@@ -108,12 +108,16 @@ const boese = {
   "clip-path url": '.wk-termin{clip-path:url("assets/a.svg")}',
   "mix-blend-mode Differenz": ".wk-termin{mix-blend-mode:difference}",
   "visibility collapse": ".wk-termin{visibility:collapse}",
+  "Player-Lage": '.wk-player{position:fixed}',
+  "Player-Taste ausblenden": '.wk-player-taste{display:none}',
+  "Uhr-Modul Größe": '.wk-uhr-modul{width:90vw}',
   "Unicode-Selektor": ".wk-termin‮{color:red}",
 };
 
 const gut = {
   "3D-Umklappen": ".wk-termin-zeit{transform:perspective(400px) rotateX(20deg)}@keyframes wk-klapp{0%{transform:rotateX(0deg)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0deg)}}",
   "Knöpfe stilisieren": ".wk-knopf{border-radius:3px;background:#111;color:#fc0}.wk-leiste{padding:4px}",
+  "Raster mit Musik und Uhr": '.wk-inhalt{grid-template-areas:"uhr kalender musik" "wetter kalender musik";gap:1rem}',
   "Raster mit Bereichen": '.wk-inhalt{grid-template-areas:"wetter kalender";grid-template-columns:34rem 1fr;gap:1rem}',
   "Bereich gestalten": ".wk-wetter{background:#101015;border:2px solid #fc0;border-radius:50%;padding:2rem;text-align:center}.wk-wetter::before{content:\"WX\";position:absolute;top:4px}",
   "Position in Terminen": ".wk-kalender .wk-termin{position:relative;margin-top:4px}",
