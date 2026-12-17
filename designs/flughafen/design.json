@@ -1,0 +1,10 @@
+{
+  "id": "flughafen",
+  "name": "Flughafen",
+  "autor": "LILAPIXEL",
+  "lizenz": "MIT",
+  "designApi": 1,
+  "ausrichtung": ["quer"],
+  "modi": ["dunkel"],
+  "beschreibung": "Abflugtafel: gelbe Schrift auf Schwarz, Termine als Anzeigezeilen, Uhrzeiten in Klappkästchen."
+}

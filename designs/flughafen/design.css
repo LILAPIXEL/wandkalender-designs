@@ -1,0 +1,133 @@
+/* Flughafen: Stufe 2 (Layout). Abflugtafel mit Anzeigezeilen, Klappkästchen und Signalgelb. */
+:root {
+  --wk-grund: #050507;
+  --wk-karte: #0d0d12;
+  --wk-karte-text: 255, 204, 0;
+  --wk-zeiger: #ffcc00;
+  --wk-akzent-1: 255, 204, 0;
+  --wk-akzent-2: 255, 150, 0;
+  --wk-akzent-3: 120, 200, 120;
+  --wk-akzent-4: 255, 255, 255;
+  --wk-berg-1: rgba(0, 0, 0, 0);
+  --wk-berg-2: rgba(0, 0, 0, 0);
+  --wk-schleier: 0, 0, 0;
+  --wk-text: #f4f4f4;
+  --wk-text-2: #b08c00;
+  --wk-linie: rgba(255, 204, 0, .28);
+  --wk-flaeche: #0d0d12;
+  --wk-wetter-flaeche: #0d0d12;
+  --wk-wetter-rand: rgba(255, 204, 0, .35);
+  --wk-jetzt: #7be07b;
+  --wk-kuehl: #ffcc00;
+  --wk-alarm: #ff5a3c;
+  --wk-radius-kachel: 2px;
+  --wk-radius-karte: 2px;
+  --wk-schrift: ui-monospace, monospace;
+  --wk-schrift-zahlen: ui-monospace, monospace;
+  --wk-eq-farbe: #ffcc00;
+  --wk-eq-radius: 0;
+}
+
+/* Hintergrund: nur Schwarz, keine Aurora, keine Berge */
+.wk-aurora, .wk-berge { display: none; }
+
+/* Schrift: alles Monospace, Großbuchstaben */
+.wk-tage, .wk-wetter, .wk-musik, .wk-geraete, .wk-kopf, .wk-seitenwahl {
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Tagesspalten als Tafelblöcke */
+.wk-tag.wk-tag {
+  background: #0d0d12;
+  border: 2px solid rgba(255, 204, 0, .35);
+  border-radius: 2px;
+  box-shadow: none;
+}
+.wk-heute.wk-tag {
+  border-color: #ffcc00;
+  background: #14130a;
+}
+.wk-tag-kopf {
+  background: #ffcc00;
+  color: #050507;
+  border-radius: 0;
+  padding: 4px 8px;
+  font-weight: 700;
+}
+
+/* Termine: Anzeigezeilen, Zeit im Klappkästchen */
+.wk-termin.wk-termin {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed rgba(255, 204, 0, .28);
+  border-radius: 0;
+  box-shadow: none;
+  color: #ffcc00;
+}
+.wk-termin-zeit {
+  display: inline-block;
+  background: #1c1a0e;
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, .45);
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.wk-termin-titel {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.wk-termin-titel::before { content: "►  "; color: #ffcc00; }
+.wk-termin-ort { color: #b08c00; }
+.wk-termin.wk-termin-ganztags .wk-termin-zeit.wk-termin-zeit {
+  background: #ffcc00;
+  color: #050507;
+}
+
+/* Laufende Termine blinken wie "Boarding" (einmaliges Umklappen, kein Dauerblinken) */
+.wk-termin[data-wk-zustand="jetzt"] .wk-termin-titel { color: #7be07b; }
+.wk-termin[data-wk-zustand="jetzt"] .wk-termin-zeit {
+  background: #7be07b;
+  color: #050507;
+  animation: wk-klapp .7s steps(6) 1;
+}
+.wk-termin[data-wk-zustand="vorbei"] { opacity: .4; }
+.wk-termin[data-wk-zustand="vorbei"] .wk-termin-titel { text-decoration: line-through; }
+@keyframes wk-klapp {
+  0% { transform: scaleY(1); }
+  45% { transform: scaleY(0.05); }
+  100% { transform: scaleY(1); }
+}
+
+/* Uhr, Wetter, Musik, Geräte */
+.wk-wetter.wk-wetter, .wk-musik.wk-musik, .wk-geraete.wk-geraete {
+  background: #0d0d12;
+  border: 2px solid rgba(255, 204, 0, .35);
+  border-radius: 2px;
+  box-shadow: none;
+}
+.wk-musik-titel { color: #ffffff; font-weight: 700; }
+.wk-musik-interpret { color: #b08c00; }
+.wk-musik-cover { border-radius: 0; opacity: .85; }
+.wk-eq-balken { background: #ffcc00; border-radius: 0; }
+.wk-geraet {
+  background: #14130a;
+  border: 1px solid rgba(255, 204, 0, .4);
+  border-radius: 2px;
+  color: #b08c00;
+}
+.wk-geraet[data-wk-zustand="an"] {
+  background: #ffcc00;
+  color: #050507;
+  border-color: #ffcc00;
+}
+.wk-seitenwahl-knopf {
+  background: #14130a;
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, .45);
+  border-radius: 2px;
+}
