@@ -33,7 +33,7 @@ const EIGENSCHAFTEN = new Set([
   "visibility", "box-sizing", "vertical-align", "list-style", "mix-blend-mode",
   "perspective", "perspective-origin", "backface-visibility", "transform-style", "clip-path", "grid-area",
   "grid-template-areas", "grid-auto-flow", "grid-auto-rows", "grid-auto-columns", "font-stretch", "text-indent",
-  "word-spacing", "translate", "scale", "rotate"
+  "word-spacing", "translate", "scale", "rotate", "justify-self", "align-content", "justify-content", "place-items", "place-self", "place-content"
 ]);
 
 // Eigenschaften, die nie ausgeblendet oder verschoben werden dürfen, wenn sie Bedienung tragen,

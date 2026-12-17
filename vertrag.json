@@ -42,7 +42,14 @@
     "--wk-knopf-rand": "farbe",
     "--wk-knopf-radius": "laenge",
     "--wk-knopf-aktiv-flaeche": "farbe-oder-verlauf",
-    "--wk-knopf-aktiv-text": "farbe"
+    "--wk-knopf-aktiv-text": "farbe",
+    "--wk-wetter-abstand": "laenge",
+    "--wk-wetter-innen": "laenge",
+    "--wk-wetter-radius": "laenge",
+    "--wk-wetter-lage": [
+      "relative",
+      "absolute"
+    ]
   },
   "haken": [
     "wk-kopf",
