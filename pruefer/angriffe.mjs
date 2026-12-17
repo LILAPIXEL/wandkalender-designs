@@ -15,6 +15,24 @@ const vertrag = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.u
 const assets = ["assets/a.png", "fonts/f.woff2"];
 
 const boese = {
+  "Bereich verschieben": ".wk-wetter{position:absolute;top:0;left:0}",
+  "Bereich vergrößern": ".wk-kalender{width:200%}",
+  "Bereich per transform": ".wk-wetter{transform:translateX(900px)}",
+  "Bereich margin": ".wk-wetter{margin-left:-20rem}",
+  "Bereich z-index": ".wk-wetter{z-index:5}",
+  "Bereich grid-area": ".wk-wetter{grid-area:kalender}",
+  "Bereich grid-column": ".wk-kalender{grid-column:1/3}",
+  "Bereich ausblenden Knopf": ".wk-knopf{display:none}",
+  "Leiste ausblenden": ".wk-leiste{visibility:hidden}",
+  "Knopf unsichtbar": ".wk-knopf{opacity:0}",
+  "Knopf winzig": ".wk-knopf{font-size:0}",
+  "Knopf größer": ".wk-knopf{width:90vw;height:90vh}",
+  "Leiste verschieben": ".wk-leiste{bottom:1rem;top:auto}",
+  "Raster am Kalender": '.wk-kalender{grid-template-areas:"wetter"}',
+  "Raster Spalten am Wetter": ".wk-wetter{grid-template-columns:1fr 1fr}",
+  "Raster fremder Bereich": '.wk-inhalt{grid-template-areas:"boese kalender"}',
+  "Raster display": ".wk-inhalt{display:none}",
+  "Raster mit Kombinator": ".wk-kopf .wk-leiste{position:absolute;top:0}",
   "extern per url": '.wk-termin{background:url("https://evil.example/x.png")}',
   "extern per //": '.wk-termin{background:url("//evil.example/x.png")}',
   "url ohne Anführungszeichen": ".wk-termin{background:url(assets/a.png)}",
@@ -95,8 +113,10 @@ const boese = {
 
 const gut = {
   "3D-Umklappen": ".wk-termin-zeit{transform:perspective(400px) rotateX(20deg)}@keyframes wk-klapp{0%{transform:rotateX(0deg)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0deg)}}",
-  "Knöpfe versetzen": ".wk-leiste{position:absolute;bottom:1rem;left:1rem;top:auto}.wk-knopf{width:4rem;height:4rem}",
-  "Raster mit Bereichen": '.wk-inhalt{display:grid;grid-template-areas:"a b";grid-template-columns:1fr 1fr}.wk-kalender{grid-area:a}',
+  "Knöpfe stilisieren": ".wk-knopf{border-radius:3px;background:#111;color:#fc0}.wk-leiste{padding:4px}",
+  "Raster mit Bereichen": '.wk-inhalt{grid-template-areas:"wetter kalender";grid-template-columns:34rem 1fr;gap:1rem}',
+  "Bereich gestalten": ".wk-wetter{background:#101015;border:2px solid #fc0;border-radius:50%;padding:2rem;text-align:center}.wk-wetter::before{content:\"WX\";position:absolute;top:4px}",
+  "Position in Terminen": ".wk-kalender .wk-termin{position:relative;margin-top:4px}",
   "Ausschnitt": ".wk-termin{clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}",
   "Farbvariablen": ":root{--wk-zeiger:#fff;--wk-akzent-1:1,2,3;--wk-grund:linear-gradient(165deg,#061c52 0%,#0c3f8a 34%)}",
   "Haken mit Zustand": '.wk-termin[data-wk-zustand="jetzt"]{border-left:4px solid var(--wk-jetzt)}',
@@ -126,12 +146,12 @@ for (const [name, css] of Object.entries(gut)) {
 
 // Umschalter (Optionen aus design.json)
 const opt = { "data-wk-opt-layout": ["tafel", "wetter"] };
-const optGut = pruefeCss('[data-wk-opt-layout="wetter"] .wk-wetter{aspect-ratio:1}', vertrag, assets, opt);
+const optGut = pruefeCss('[data-wk-opt-layout="wetter"] .wk-termin{opacity:.5}', vertrag, assets, opt);
 if (optGut.length) { versagt++; console.error("ZU STRENG       Umschalter-Attribut: " + optGut.join("; ")); }
 for (const [name, css] of Object.entries({
-  "Umschalter nicht deklariert": '[data-wk-opt-layout="wetter"] .wk-wetter{aspect-ratio:1}',
-  "Umschalter falscher Wert": '[data-wk-opt-layout="boese"] .wk-wetter{aspect-ratio:1}',
-  "Umschalter fremdes Attribut": '[data-wk-opt-x="a"] .wk-wetter{aspect-ratio:1}',
+  "Umschalter nicht deklariert": '[data-wk-opt-layout="wetter"] .wk-termin{opacity:.5}',
+  "Umschalter falscher Wert": '[data-wk-opt-layout="boese"] .wk-termin{opacity:.5}',
+  "Umschalter fremdes Attribut": '[data-wk-opt-x="a"] .wk-termin{opacity:.5}',
 })) {
   const f = pruefeCss(css, vertrag, assets, name === "Umschalter nicht deklariert" ? {} : opt);
   if (!f.length) { versagt++; console.error("DURCHGELASSEN  " + name); }
