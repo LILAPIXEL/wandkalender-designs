@@ -16,6 +16,8 @@
     "--wk-text": "farbe",
     "--wk-text-2": "farbe",
     "--wk-flaeche": "farbe-oder-verlauf",
+    "--wk-wetter-flaeche": "farbe-oder-verlauf",
+    "--wk-wetter-rand": "farbe",
     "--wk-linie": "farbe",
     "--wk-jetzt": "farbe",
     "--wk-kuehl": "farbe",
