@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pruefeCss, pruefeDateien, pruefeManifest } from "./pruefer.mjs";
+import { pruefeCss, pruefeDateien, pruefeManifest, pruefeOptionen } from "./pruefer.mjs";
 
 const vertrag = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "vertrag.json"), "utf8"));
 const assets = ["assets/a.png", "fonts/f.woff2"];
@@ -123,6 +123,27 @@ for (const [name, css] of Object.entries(gut)) {
   const f = pruefeCss(css, vertrag, assets);
   if (f.length) { versagt++; console.error(`ZU STRENG       ${name}: ${f.join("; ")}`); }
 }
+
+// Umschalter (Optionen aus design.json)
+const opt = { "data-wk-opt-layout": ["tafel", "wetter"] };
+const optGut = pruefeCss('[data-wk-opt-layout="wetter"] .wk-wetter{aspect-ratio:1}', vertrag, assets, opt);
+if (optGut.length) { versagt++; console.error("ZU STRENG       Umschalter-Attribut: " + optGut.join("; ")); }
+for (const [name, css] of Object.entries({
+  "Umschalter nicht deklariert": '[data-wk-opt-layout="wetter"] .wk-wetter{aspect-ratio:1}',
+  "Umschalter falscher Wert": '[data-wk-opt-layout="boese"] .wk-wetter{aspect-ratio:1}',
+  "Umschalter fremdes Attribut": '[data-wk-opt-x="a"] .wk-wetter{aspect-ratio:1}',
+})) {
+  const f = pruefeCss(css, vertrag, assets, name === "Umschalter nicht deklariert" ? {} : opt);
+  if (!f.length) { versagt++; console.error("DURCHGELASSEN  " + name); }
+}
+const optManifest = (o) => pruefeOptionen(o).length;
+if (optManifest([{ id: "layout", name: "Layout", werte: [{ id: "tafel", name: "Tafel" }, { id: "wetter", name: "Wetter" }], standard: "tafel" }])) { versagt++; console.error("ZU STRENG       Optionen im Manifest"); }
+for (const [name, o] of Object.entries({
+  "Option ohne Standard": [{ id: "layout", name: "L", werte: [{ id: "a", name: "A" }, { id: "b", name: "B" }] }],
+  "Option mit HTML im Namen": [{ id: "layout", name: "<b>", werte: [{ id: "a", name: "A" }, { id: "b", name: "B" }], standard: "a" }],
+  "Option nur ein Wert": [{ id: "layout", name: "L", werte: [{ id: "a", name: "A" }], standard: "a" }],
+  "Option Großbuchstaben": [{ id: "Layout", name: "L", werte: [{ id: "a", name: "A" }, { id: "b", name: "B" }], standard: "a" }],
+})) if (!optManifest(o)) { versagt++; console.error("DURCHGELASSEN  " + name); }
 
 // Dateien
 const b = (s) => new TextEncoder().encode(s);
