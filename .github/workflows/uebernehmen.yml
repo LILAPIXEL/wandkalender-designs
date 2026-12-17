@@ -1,8 +1,7 @@
 # Übernimmt sichere Beiträge automatisch. Läuft aus dem Hauptzweig, nie aus einem Beitrag.
 #
 # Auslöser: sobald die Prüfung (pruefen.yml) eines Pull Requests durchgelaufen ist, also nur,
-# wenn es etwas zu tun gibt. Dazu einmal täglich als Auffangnetz (zum Beispiel für einen
-# Beitrag, der auf Freigabe der ersten Ausführung gewartet hat) und von Hand.
+# wenn es etwas zu tun gibt, und von Hand (Actions, Run workflow). Kein Zeitplan.
 # Der Prüfer und diese Datei kommen aus main und lassen sich nur per geschütztem PR ändern.
 # Beiträge werden nur als Daten gelesen (git archive), nie ausgeführt.
 name: uebernehmen
@@ -10,8 +9,6 @@ on:
   workflow_run:
     workflows: [pruefen]
     types: [completed]
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
