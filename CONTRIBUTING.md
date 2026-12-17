@@ -17,3 +17,9 @@ Kalender, Wetter, Musik, Geräte, die Knopfreihe und alle Bedienelemente platzie
 ```
 
 Auf den Bereichen (`wk-kalender`, `wk-wetter`, `wk-leiste`, `wk-knopf`, …) sind Position, Größe, Verschiebung, Reihenfolge und Ausblenden der Knöpfe verboten; Stil (Farbe, Rand, Schrift, Hintergrund) ist frei. Dadurch kann nichts andere Bereiche, die Knopfreihe oben oder die Favoriten unten überdecken. Ein Design mit `grid-template-areas` muss sie in allen Anordnungen setzen. Umschalter (Optionen in `design.json`) schalten per `:root[data-wk-opt-<id>="<wert>"]` zwischen Rastern um.
+
+### Module ein- und ausblenden
+
+Die Raster-Namen sind zugleich die Module: `kalender`, `wetter`, `musik` (der Mini-Player, solange ein Lautsprecher spielt) und `uhr` (große Uhr mit Tag und Datum, gibt es nur, wenn das Raster sie nennt). **Was im Raster nicht vorkommt, blendet die App aus.** So zeigt `"musik uhr"` nur Musik und Uhr, `"kalender wetter"` Kalender und Wetter. Der Bereich `musik` bleibt leer, solange nichts spielt; eine `auto`-Zeile (`grid-template-rows: auto …`) lässt ihn dann zusammenfallen. Nennt ein Raster `musik` nicht, schwebt der Player wie gewohnt unten rechts.
+
+Haken für den Stil: `wk-uhr-modul`, `wk-uhr-zeit`, `wk-uhr-tag`, `wk-uhr-datum`, `wk-player`, `wk-player-cover`, `wk-player-titel`, `wk-player-taste`, `wk-player-play` (Tasten behalten Größe und Sichtbarkeit). Bewegung geht über `@keyframes wk-…` mit `transform`, `opacity` und Farben (Dauer mindestens 0,4 s) auf Elementen und `::before`/`::after`. Beispiele: `designs/studio` und die Anordnungen „Musik vorn“ und „Tower“ im Flughafen.
