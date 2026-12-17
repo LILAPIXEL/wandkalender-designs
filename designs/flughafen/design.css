@@ -30,6 +30,7 @@
   --wk-wetter-flaeche: #101015;
   --wk-wetter-rand: rgba(255, 196, 0, .5);
   --wk-wetter-radius: 4px;
+  --wk-wetter-form: rechteck;
   --wk-knopf-flaeche: linear-gradient(#1d1b10 0 49%, #000 49% 51%, #272411 51%);
   --wk-knopf-text: #ffc400;
   --wk-knopf-rand: rgba(255, 196, 0, .45);
@@ -147,7 +148,8 @@
 :root[data-wk-opt-uhr="zeiger"] .wk-heute-zeit { font-size: 1.6rem; }
 
 /* ---------- Wetter ---------- */
-.wk-wetter.wk-wetter { border-width: 2px; }
+.wk-wetter { border-width: 2px; }
+:root[data-wk-opt-layout="wetter"] .wk-wetter { text-align: center; }
 
 /* ---------- Musik und Geräte ---------- */
 .wk-musik.wk-musik, .wk-geraete.wk-geraete { background: #101015; border: 1px solid rgba(255, 196, 0, .35); border-radius: 4px; }
@@ -158,32 +160,16 @@
 .wk-geraet { background: #14130a; border: 1px solid rgba(255, 196, 0, .35); border-radius: 3px; color: #a8892a; }
 .wk-geraet[data-wk-zustand="an"] { background: #ffc400; color: #08080b; border-color: #ffc400; }
 
-/* ---------- Knopfleiste: unten in der Mitte ---------- */
-.wk-leiste.wk-leiste { right: auto; left: 50%; top: auto; bottom: 1rem; transform: translateX(-50%); }
-.wk-knopf.wk-knopf { border-radius: 3px; }
+/* ---------- Knopfleiste: Lage bestimmt die App (oben rechts); hier nur der Stil ---------- */
+.wk-knopf { border-radius: 3px; }
 
-/* ---------- Anordnung ---------- */
-/* Tafel: Kalender links, Wetter als Tafel rechts (Standard) */
-.wk-inhalt.wk-inhalt { grid-template-columns: 1fr 21rem; }
+/* ---------- Anordnung: nur das Raster; Platz und Lage der Bereiche bestimmt die App ---------- */
+/* Tafel (Standard): Kalender links, Wetter als Tafel rechts */
+.wk-inhalt { grid-template-columns: minmax(0, 1fr) 21rem; grid-template-areas: "kalender wetter"; }
 
-/* Wetter groß: das Wetter wird zur runden Hauptanzeige links, der Kalender schmal rechts */
-:root[data-wk-opt-layout="wetter"] { --wk-wetter-radius: 50%; --wk-wetter-abstand: 0; --wk-wetter-innen: 5.2rem; }
-:root[data-wk-opt-layout="wetter"] .wk-inhalt.wk-inhalt { grid-template-columns: 34rem minmax(0, 1fr); align-items: stretch; }
-:root[data-wk-opt-layout="wetter"] .wk-wetter.wk-wetter {
-  grid-column: 1;
-  grid-row: 1;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  justify-self: center;
-  align-self: center;
-  border-width: 3px;
-  text-align: center;
-  align-items: center;
-}
-:root[data-wk-opt-layout="wetter"] .wk-kalender.wk-kalender { grid-column: 2; grid-row: 1; }
+/* Wetter groß: das Wetter wird zur runden Hauptanzeige links, der Kalender rechts */
+:root[data-wk-opt-layout="wetter"] { --wk-wetter-form: rund; --wk-wetter-innen: 5.2rem; }
+:root[data-wk-opt-layout="wetter"] .wk-inhalt { grid-template-columns: 34rem minmax(0, 1fr); grid-template-areas: "wetter kalender"; }
 
 /* Kompakt: Wetter oben als flache Leiste, Kalender darunter */
-:root[data-wk-opt-layout="kompakt"] .wk-inhalt.wk-inhalt { grid-template-columns: 1fr; grid-template-rows: 10rem minmax(0, 1fr); }
-:root[data-wk-opt-layout="kompakt"] { --wk-wetter-abstand: 0; }
-:root[data-wk-opt-layout="kompakt"] .wk-wetter.wk-wetter { grid-column: 1; grid-row: 1; }
-:root[data-wk-opt-layout="kompakt"] .wk-kalender.wk-kalender { grid-column: 1; grid-row: 2; }
+:root[data-wk-opt-layout="kompakt"] .wk-inhalt { grid-template-columns: minmax(0, 1fr); grid-template-rows: 10rem minmax(0, 1fr); grid-template-areas: "wetter" "kalender"; }
