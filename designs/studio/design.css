@@ -60,8 +60,8 @@
   box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .35);
 }
 .wk-heute.wk-tag { border-color: rgba(232, 164, 92, .55); }
-.wk-tag-kopf { font-style: italic; letter-spacing: .04em; color: #e8a45c; }
-.wk-tag-nummer { color: #e8a45c; font-style: italic; }
+.wk-tag-kopf { font-style: italic; letter-spacing: .04em; color: var(--wk-jetzt); }
+.wk-tag-nummer { color: var(--wk-jetzt); font-style: italic; }
 .wk-heute-zeit { font-weight: 400; letter-spacing: .02em; color: #f4ead8; }
 
 .wk-termin.wk-termin {
@@ -71,10 +71,10 @@
   border-radius: 10px;
   box-shadow: none;
 }
-.wk-termin-zeit { color: #e8a45c; font-style: italic; }
+.wk-termin-zeit { color: var(--wk-jetzt); font-style: italic; }
 .wk-termin-titel { color: #f4ead8; }
 .wk-termin-ort { color: #b39b80; font-style: italic; }
-.wk-termin.wk-termin[data-wk-zustand="jetzt"] { background: rgba(232, 164, 92, .14); border-left: 3px solid #e8a45c; }
+.wk-termin.wk-termin[data-wk-zustand="jetzt"] { background: rgba(var(--wk-akzent-1), .14); border-left: 3px solid var(--wk-jetzt); }
 .wk-termin[data-wk-zustand="vorbei"] { opacity: .45; }
 .wk-termin[data-wk-zustand="jetzt"] { animation: wk-atmen 4s ease-in-out infinite; }
 :root[data-wk-opt-effekt="aus"] .wk-termin[data-wk-zustand="jetzt"] { animation: none; }
@@ -87,7 +87,7 @@
   border: 1px solid rgba(232, 164, 92, .3); border-radius: 22px; padding: 1rem;
 }
 .wk-uhr-zeit { font-size: 6rem; font-weight: 400; letter-spacing: -.01em; color: #f4ead8; text-shadow: 0 0 2.4rem rgba(232, 164, 92, .45); }
-.wk-uhr-tag { color: #e8a45c; font-style: italic; font-size: 1.7rem; margin-top: .4rem; }
+.wk-uhr-tag { color: var(--wk-jetzt); font-style: italic; font-size: 1.7rem; margin-top: .4rem; }
 .wk-uhr-datum { color: #b39b80; letter-spacing: .14em; text-transform: uppercase; font-size: 1rem; }
 .wk-uhr-modul::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 140%; margin: -70% 0 0 -35%;
@@ -103,7 +103,7 @@
   border: 1px solid rgba(232, 164, 92, .35); border-radius: 22px;
 }
 .wk-player-cover {
-  border-radius: 50%; border: .5rem solid #0d0907; box-shadow: 0 0 0 1px rgba(232, 164, 92, .6), inset 0 0 0 .3rem rgba(232, 164, 92, .35);
+  border-radius: 0; box-shadow: inset 0 -1px 0 rgba(232, 164, 92, .4);
 }
 .wk-player::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: inherit;
@@ -114,7 +114,7 @@
 @keyframes wk-glimmen { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .wk-player-titel { color: #f4ead8; font-style: italic; }
 .wk-player-taste { color: #f4ead8; }
-.wk-player-play { background: #e8a45c; color: #17100c; }
+.wk-player-play { background: var(--wk-jetzt); color: #17100c; }
 
 /* ---------- Wetter ---------- */
 .wk-wetter { border-width: 1px; }
@@ -123,22 +123,25 @@
 .wk-musik.wk-musik, .wk-geraete.wk-geraete { background: rgba(255, 238, 214, .05); border: 1px solid rgba(232, 164, 92, .25); border-radius: 18px; }
 .wk-musik-titel { color: #f4ead8; font-style: italic; }
 .wk-musik-interpret { color: #b39b80; }
-.wk-musik-cover { border-radius: 50%; }
-.wk-eq-balken { background: linear-gradient(#e8a45c, #d67846); border-radius: 3px; }
+.wk-musik-cover { border-radius: 12px; }
+.wk-eq-balken { background: var(--wk-eq-farbe); border-radius: 3px; }
 .wk-geraet { background: rgba(255, 238, 214, .05); border: 1px solid rgba(232, 164, 92, .25); border-radius: 14px; color: #b39b80; }
-.wk-geraet[data-wk-zustand="an"] { background: #e8a45c; color: #17100c; border-color: #e8a45c; }
+.wk-geraet[data-wk-zustand="an"] { background: var(--wk-jetzt); color: #17100c; border-color: var(--wk-jetzt); }
+
+/* Statusmarken "läuft jetzt" und "in x Minuten" */
+.wk-termin-marke.wk-termin-marke.wk-termin-marke.wk-termin-marke { background: var(--wk-jetzt); color: #17100c; font-style: italic; border-radius: 999px; }
+
+.wk-tag-zahl { background: var(--wk-jetzt); color: #17100c; font-style: italic; }
 
 /* ---------- Anordnung: nur das Raster. Fehlt ein Modul, ist es aus. ---------- */
 /* Bühne: links Uhr und Musik, rechts der Kalender (ohne Wetter) */
-.wk-inhalt { grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "uhr kalender" "musik kalender"; gap: 1.2rem; }
-/* Rack: Uhr und Wetter oben, Kalender und Musik darunter */
-:root[data-wk-opt-layout="rack"] .wk-inhalt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22rem; grid-template-rows: minmax(0, .7fr) minmax(0, 1.3fr); grid-template-areas: "uhr wetter wetter" "kalender kalender musik"; }
-:root[data-wk-opt-layout="rack"] .wk-uhr-zeit { font-size: 5.4rem; }
+.wk-inhalt { grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "uhr kalender" "musik kalender"; gap: 1.2rem; }
+/* Weite: Kalender und Wetter, die Musik als Band darunter */
+:root[data-wk-opt-layout="weite"] { --wk-player-form: banner; }
+:root[data-wk-opt-layout="weite"] .wk-inhalt { grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "kalender wetter" "musik musik"; }
 /* Nur Musik und Uhr: Kalender und Wetter bleiben aus */
 :root[data-wk-opt-layout="kino"] .wk-inhalt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "musik uhr"; }
 :root[data-wk-opt-layout="kino"] .wk-uhr-zeit { font-size: 8.5rem; }
-/* Tag: Kalender und Wetter, wie gewohnt, nur im Studio-Ton */
-:root[data-wk-opt-layout="tag"] .wk-inhalt { grid-template-columns: minmax(0, 1fr) 24rem; grid-template-rows: minmax(0, 1fr); grid-template-areas: "kalender wetter"; }
 
-/* Statusmarke "läuft jetzt" */
-.wk-termin-marke.wk-termin-marke.wk-termin-marke.wk-termin-marke { background: #e8a45c; color: #17100c; font-style: italic; border-radius: 999px; }
+/* Zeigeruhr kleiner, damit der Wochentag im Heute-Kasten Platz hat */
+.wk-heute-uhr.wk-heute-uhr { width: 9rem; height: 9rem; margin-right: 1rem; }

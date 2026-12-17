@@ -48,6 +48,10 @@
     "--wk-wetter-form": [
       "rechteck",
       "rund"
+    ],
+    "--wk-player-form": [
+      "karte",
+      "banner"
     ]
   },
   "haken": [
@@ -100,7 +104,9 @@
     "wk-player-cover",
     "wk-player-titel",
     "wk-player-taste",
-    "wk-player-play"
+    "wk-player-play",
+    "wk-tag-zahl",
+    "wk-tag-monat"
   ],
   "attribute": {
     "data-ausrichtung": [

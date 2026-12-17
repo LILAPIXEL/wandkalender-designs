@@ -13,33 +13,6 @@
   "beschreibung": "Abflugtafel in Amber auf Schwarz: Klappzahlen, Statusmarken und ein Wetter-Radar, das auf Wunsch zur Hauptsache wird.",
   "optionen": [
     {
-      "id": "layout",
-      "name": "Anordnung",
-      "standard": "tafel",
-      "werte": [
-        {
-          "id": "tafel",
-          "name": "Tafel"
-        },
-        {
-          "id": "wetter",
-          "name": "Wetter groß"
-        },
-        {
-          "id": "kompakt",
-          "name": "Kompakt"
-        },
-        {
-          "id": "musik",
-          "name": "Musik vorn"
-        },
-        {
-          "id": "tower",
-          "name": "Tower"
-        }
-      ]
-    },
-    {
       "id": "uhr",
       "name": "Uhr",
       "standard": "klapp",
