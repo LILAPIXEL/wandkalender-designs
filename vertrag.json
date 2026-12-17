@@ -28,32 +28,118 @@
     "--wk-schrift-zahlen": "schrift",
     "--wk-eq-farbe": "farbe-oder-verlauf",
     "--wk-eq-radius": "laenge",
-    "--wk-fx-fallblatt": ["aus", "an"],
-    "--wk-fx-eq-form": ["balken", "punkte", "linie"]
+    "--wk-fx-fallblatt": [
+      "aus",
+      "an"
+    ],
+    "--wk-fx-eq-form": [
+      "balken",
+      "punkte",
+      "linie"
+    ],
+    "--wk-knopf-flaeche": "farbe-oder-verlauf",
+    "--wk-knopf-text": "farbe",
+    "--wk-knopf-rand": "farbe",
+    "--wk-knopf-radius": "laenge",
+    "--wk-knopf-aktiv-flaeche": "farbe-oder-verlauf",
+    "--wk-knopf-aktiv-text": "farbe"
   },
   "haken": [
-    "wk-kopf", "wk-seitenwahl", "wk-seitenwahl-knopf",
-    "wk-heute", "wk-heute-uhr", "wk-heute-datum",
-    "wk-tage", "wk-tag", "wk-tag-kopf",
-    "wk-termin", "wk-termin-zeit", "wk-termin-titel", "wk-termin-ort", "wk-termin-ganztags",
-    "wk-woche", "wk-woche-zelle",
-    "wk-wetter", "wk-wetter-kurve", "wk-wetter-vorhersage",
-    "wk-musik", "wk-musik-cover", "wk-musik-titel", "wk-musik-interpret",
-    "wk-eq", "wk-eq-balken",
-    "wk-geraete", "wk-geraet", "wk-geraet-an",
-    "wk-berge", "wk-aurora"
+    "wk-kopf",
+    "wk-seitenwahl",
+    "wk-seitenwahl-knopf",
+    "wk-heute",
+    "wk-heute-uhr",
+    "wk-heute-datum",
+    "wk-tage",
+    "wk-tag",
+    "wk-tag-kopf",
+    "wk-termin",
+    "wk-termin-zeit",
+    "wk-termin-titel",
+    "wk-termin-ort",
+    "wk-termin-ganztags",
+    "wk-woche",
+    "wk-woche-zelle",
+    "wk-wetter",
+    "wk-wetter-kurve",
+    "wk-wetter-vorhersage",
+    "wk-musik",
+    "wk-musik-cover",
+    "wk-musik-titel",
+    "wk-musik-interpret",
+    "wk-eq",
+    "wk-eq-balken",
+    "wk-geraete",
+    "wk-geraet",
+    "wk-geraet-an",
+    "wk-berge",
+    "wk-aurora",
+    "wk-leiste",
+    "wk-knopf",
+    "wk-timer",
+    "wk-inhalt",
+    "wk-kalender",
+    "wk-heute-zeit",
+    "wk-uhr-ring",
+    "wk-uhr-zeiger",
+    "wk-tag-zu",
+    "wk-tag-nummer",
+    "wk-termin-marke"
   ],
   "attribute": {
-    "data-ausrichtung": ["quer", "hochkant"],
-    "data-modus": ["hell", "dunkel"],
-    "data-seite": ["kalender", "woche", "wetter", "musik", "spass", "geraete"],
-    "data-wk-zustand": ["an", "aus", "spielt", "pausiert", "alarm", "heute", "vorbei", "jetzt"]
+    "data-ausrichtung": [
+      "quer",
+      "hochkant"
+    ],
+    "data-modus": [
+      "hell",
+      "dunkel"
+    ],
+    "data-seite": [
+      "kalender",
+      "woche",
+      "wetter",
+      "musik",
+      "spass",
+      "geraete"
+    ],
+    "data-wk-zustand": [
+      "an",
+      "aus",
+      "spielt",
+      "pausiert",
+      "alarm",
+      "heute",
+      "vorbei",
+      "jetzt"
+    ]
   },
-  "geschuetzt": ["Anmeldung", "Geräte-Code", "Zentrale", "Einstellungen", "Design-Auswahl", "Zurück-zum-Standard"],
+  "geschuetzt": [
+    "Anmeldung",
+    "Geräte-Code",
+    "Zentrale",
+    "Einstellungen",
+    "Design-Auswahl",
+    "Zurück-zum-Standard"
+  ],
   "grenzen": {
-    "cssBytes": 204800, "dateiBytes": 524288, "gesamtBytes": 2097152,
-    "regeln": 3000, "selektorLaenge": 300, "tiefe": 2, "zIndexMax": 5,
-    "unschaerfePx": 30, "minAnimationSekunden": 0.15
+    "cssBytes": 204800,
+    "dateiBytes": 524288,
+    "gesamtBytes": 2097152,
+    "regeln": 3000,
+    "selektorLaenge": 300,
+    "tiefe": 2,
+    "zIndexMax": 5,
+    "unschaerfePx": 30,
+    "minAnimationSekunden": 0.15
   },
-  "lizenzen": ["MIT", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OFL-1.1", "Apache-2.0"]
+  "lizenzen": [
+    "MIT",
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "OFL-1.1",
+    "Apache-2.0"
+  ]
 }
