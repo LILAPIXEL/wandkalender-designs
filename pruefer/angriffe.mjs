@@ -87,12 +87,17 @@ const boese = {
   "Backtick": ".wk-termin{color:`red`}",
   "Selektor-Kommentar-Trick": ".wk-ter/**/min{color:red}",
   "tief verschachtelt": "@media (min-width:1px){@media (min-width:2px){@media (min-width:3px){.wk-termin{color:red}}}}",
+  "clip-path url": '.wk-termin{clip-path:url("assets/a.svg")}',
   "mix-blend-mode Differenz": ".wk-termin{mix-blend-mode:difference}",
   "visibility collapse": ".wk-termin{visibility:collapse}",
   "Unicode-Selektor": ".wk-termin‮{color:red}",
 };
 
 const gut = {
+  "3D-Umklappen": ".wk-termin-zeit{transform:perspective(400px) rotateX(20deg)}@keyframes wk-klapp{0%{transform:rotateX(0deg)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0deg)}}",
+  "Knöpfe versetzen": ".wk-leiste{position:absolute;bottom:1rem;left:1rem;top:auto}.wk-knopf{width:4rem;height:4rem}",
+  "Raster mit Bereichen": '.wk-inhalt{display:grid;grid-template-areas:"a b";grid-template-columns:1fr 1fr}.wk-kalender{grid-area:a}',
+  "Ausschnitt": ".wk-termin{clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}",
   "Farbvariablen": ":root{--wk-zeiger:#fff;--wk-akzent-1:1,2,3;--wk-grund:linear-gradient(165deg,#061c52 0%,#0c3f8a 34%)}",
   "Haken mit Zustand": '.wk-termin[data-wk-zustand="jetzt"]{border-left:4px solid var(--wk-jetzt)}',
   "Hover und nth-child": ".wk-tag:nth-child(2n+1) .wk-termin:hover{transform:translateY(-2px);transition:transform .2s ease}",
