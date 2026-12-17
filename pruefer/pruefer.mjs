@@ -30,7 +30,10 @@ const EIGENSCHAFTEN = new Set([
   "transition-timing-function", "transition-delay", "animation", "animation-name", "animation-duration",
   "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction",
   "animation-fill-mode", "filter", "backdrop-filter", "content", "object-fit", "aspect-ratio",
-  "visibility", "box-sizing", "vertical-align", "list-style", "mix-blend-mode"
+  "visibility", "box-sizing", "vertical-align", "list-style", "mix-blend-mode",
+  "perspective", "perspective-origin", "backface-visibility", "transform-style", "clip-path", "grid-area",
+  "grid-template-areas", "grid-auto-flow", "grid-auto-rows", "grid-auto-columns", "font-stretch", "text-indent",
+  "word-spacing", "translate", "scale", "rotate", "justify-self", "align-content", "justify-content", "place-items", "place-self", "place-content"
 ]);
 
 // Eigenschaften, die nie ausgeblendet oder verschoben werden dürfen, wenn sie Bedienung tragen,
@@ -42,6 +45,7 @@ const FUNKTIONEN = new Set([
   "rgb", "rgba", "hsl", "hsla", "linear-gradient", "radial-gradient", "conic-gradient",
   "repeating-linear-gradient", "repeating-radial-gradient", "calc", "min", "max", "clamp", "var",
   "translate", "translatex", "translatey", "scale", "scalex", "scaley", "rotate", "skewx", "skewy",
+  "rotatex", "rotatey", "perspective", "polygon", "inset", "circle", "ellipse",
   "cubic-bezier", "steps", "blur", "drop-shadow", "brightness", "contrast", "saturate", "hue-rotate",
   "url", "format", "minmax", "repeat"
 ]);
@@ -393,7 +397,7 @@ function wertSicher(prop, wert, ctx) {
     const s = a !== undefined ? a : b;
     if (prop === "content") { if (!INHALT_ZEICHEN.test(s)) fehler(`Text "${s.slice(0, 12)}": höchstens 8 Zeichen aus Buchstaben, Ziffern und wenigen Symbolen`); }
     else if (prop === "font-family") { if (!/^[A-Za-z0-9 \-]{1,40}$/.test(s)) fehler("Schriftname ungültig"); }
-    else if (prop === "grid-template-columns" || prop === "grid-template-rows") fehler("Zeichenketten hier nicht erlaubt");
+    else if (prop === "grid-template-areas") { if (!/^[a-z][a-z0-9 .\-]{0,40}$/.test(s)) fehler("grid-template-areas: nur Namen aus a-z, 0-9, Leerzeichen und Punkt"); }
     else fehler("Zeichenketten hier nicht erlaubt");
     return '""';
   });
