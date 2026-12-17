@@ -1,6 +1,6 @@
 {
   "designApi": 1,
-  "hinweis": "Der Design-Vertrag. Nur was hier steht, darf ein Design ansprechen. Namen werden innerhalb einer Hauptversion nie umbenannt.",
+  "hinweis": "Der Design-Vertrag. Nur was hier steht, darf ein Design ansprechen. Namen werden innerhalb einer Hauptversion nie umbenannt. Bereiche (wk-inhalt, wk-kalender, wk-wetter, wk-musik, wk-geraete, wk-leiste, wk-kopf) und Bedienelemente (wk-knopf, wk-timer, wk-seitenwahl) werden von der App platziert; Designs legen nur das Raster auf .wk-inhalt (grid-template-areas mit kalender und wetter) und den Stil fest.",
   "variablen": {
     "--wk-grund": "farbe-oder-verlauf",
     "--wk-karte": "farbe-oder-verlauf",
@@ -43,12 +43,11 @@
     "--wk-knopf-radius": "laenge",
     "--wk-knopf-aktiv-flaeche": "farbe-oder-verlauf",
     "--wk-knopf-aktiv-text": "farbe",
-    "--wk-wetter-abstand": "laenge",
     "--wk-wetter-innen": "laenge",
     "--wk-wetter-radius": "laenge",
-    "--wk-wetter-lage": [
-      "relative",
-      "absolute"
+    "--wk-wetter-form": [
+      "rechteck",
+      "rund"
     ]
   },
   "haken": [

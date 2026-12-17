@@ -38,6 +38,18 @@ const EIGENSCHAFTEN = new Set([
 
 // Eigenschaften, die nie ausgeblendet oder verschoben werden dürfen, wenn sie Bedienung tragen,
 // sind über die Haken geschützt (die geschützten Zonen haben gar keinen Haken).
+// Bereiche und Bedienelemente der App: Größe, Lage und Sichtbarkeit bestimmt die App, damit sich nichts überlagern
+// und nichts Bedienbares verdecken lässt. Ein Design legt nur das Raster (.wk-inhalt) und den Stil fest.
+const BEREICHE = new Set(["wk-inhalt", "wk-kalender", "wk-wetter", "wk-musik", "wk-geraete", "wk-leiste", "wk-kopf",
+  "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf"]);
+const STEUERUNG = new Set(["wk-leiste", "wk-kopf", "wk-knopf", "wk-timer", "wk-seitenwahl", "wk-seitenwahl-knopf"]);
+const BEREICH_VERBOTEN = new Set(["position", "top", "right", "bottom", "left", "transform", "transform-origin", "translate",
+  "scale", "rotate", "z-index", "width", "height", "min-width", "min-height", "max-width", "max-height", "margin", "margin-top",
+  "margin-right", "margin-bottom", "margin-left", "grid-area", "grid-column", "grid-row", "order", "perspective", "perspective-origin",
+  "align-self", "justify-self", "place-self", "flex", "flex-grow", "flex-shrink", "flex-basis", "aspect-ratio", "overflow", "overflow-x", "overflow-y"]);
+const STEUERUNG_VERBOTEN = new Set(["display", "visibility", "opacity", "font-size", "clip-path", "filter", "backdrop-filter", "mix-blend-mode"]);
+const RASTER_NUR_INHALT = new Set(["grid-template-columns", "grid-template-rows", "grid-template-areas", "gap", "row-gap", "column-gap", "align-items", "justify-items", "justify-content", "align-content", "grid-auto-flow", "grid-auto-rows", "grid-auto-columns", "place-items", "place-content", "display"]);
+const RASTER_BEREICHE = new Set(["kalender", "wetter"]);
 const ANZEIGE = new Set(["block", "inline", "inline-block", "flex", "inline-flex", "grid", "none"]);
 const POSITION = new Set(["relative", "absolute", "static"]);
 const KEYFRAME_EIGENSCHAFTEN = new Set(["transform", "opacity", "color", "background-color"]);
@@ -283,13 +295,18 @@ function styleRegel(kopf, inhalt, ctx) {
     teile.push(rest.slice(0, k)); rest = rest.slice(k + 1);
   }
   let nurWurzel = true, pseudo = false;
+  const bereich = new Set();
   for (const t of teile) {
     const r = pruefeSelektor(t.trim(), ctx);
+    if (!r.fehler && !r.pseudo) {
+      const letzter = t.trim().split(/\s*[>+~]\s*|\s+/).pop();
+      for (const m of letzter.matchAll(/\.(wk-[a-z0-9-]+)/g)) if (BEREICHE.has(m[1])) bereich.add(m[1]);
+    }
     if (r.fehler) f.push(`Selektor "${t.trim().slice(0, 50)}": ${r.fehler}`);
     if (!r.nurWurzel) nurWurzel = false;
     if (r.pseudo) pseudo = true;
   }
-  deklarationen(inhalt, { art: nurWurzel ? "wurzel" : "regel", pseudo }, ctx);
+  deklarationen(inhalt, { art: nurWurzel ? "wurzel" : "regel", pseudo, bereich }, ctx);
 }
 
 function pruefeSelektor(s, ctx) {
@@ -394,6 +411,12 @@ function deklaration(prop, wert, k, ctx) {
   if (k.art === "keyframes") { if (!KEYFRAME_EIGENSCHAFTEN.has(prop)) return fehler("in @keyframes nur transform, opacity, color, background-color"); }
   else if (!EIGENSCHAFTEN.has(prop)) return fehler("Eigenschaft ist nicht erlaubt");
   if (/!/.test(wert)) return fehler("!important ist nicht erlaubt");
+  if (k.bereich && k.bereich.size && k.art === "regel") {
+    const nurInhalt = k.bereich.size === 1 && k.bereich.has("wk-inhalt");
+    if (RASTER_NUR_INHALT.has(prop) && !nurInhalt) return fehler("das Raster legt nur .wk-inhalt fest");
+    if (BEREICH_VERBOTEN.has(prop) || (prop === "display" && nurInhalt)) return fehler("auf Bereichen und Bedienelementen nicht erlaubt: Lage, Größe und Reihenfolge bestimmt die App, das Design legt nur das Raster auf .wk-inhalt fest");
+    if ([...k.bereich].some((h) => STEUERUNG.has(h)) && STEUERUNG_VERBOTEN.has(prop)) return fehler("auf Bedienelementen nicht erlaubt (Knöpfe bleiben sichtbar und gleich groß)");
+  }
   const w = wertSicher(prop, wert, ctx);
   if (w === null) return;
   switch (prop) {
@@ -428,7 +451,7 @@ function wertSicher(prop, wert, ctx) {
     const s = a !== undefined ? a : b;
     if (prop === "content") { if (!INHALT_ZEICHEN.test(s)) fehler(`Text "${s.slice(0, 12)}": höchstens 8 Zeichen aus Buchstaben, Ziffern und wenigen Symbolen`); }
     else if (prop === "font-family") { if (!/^[A-Za-z0-9 \-]{1,40}$/.test(s)) fehler("Schriftname ungültig"); }
-    else if (prop === "grid-template-areas") { if (!/^[a-z][a-z0-9 .\-]{0,40}$/.test(s)) fehler("grid-template-areas: nur Namen aus a-z, 0-9, Leerzeichen und Punkt"); }
+    else if (prop === "grid-template-areas") { if (!/^[a-z. ]{1,40}$/.test(s) || s.split(/\s+/).some((n) => n !== "." && !RASTER_BEREICHE.has(n))) fehler("grid-template-areas: nur die Bereiche " + [...RASTER_BEREICHE].join(", ") + " und \".\""); }
     else fehler("Zeichenketten hier nicht erlaubt");
     return '""';
   });
